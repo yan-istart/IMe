@@ -11,7 +11,7 @@ IMe 为 DeepSeek Harness（DSH）提供持久记忆、可复用技能、受控�
 
 插件沿用 DSH 的 Agent Loop、模型服务、原生上下文压缩和现有 Computer Use Provider，数据默认保存在本机。当前处于开发预览阶段，支持从源码安装；生产环境的兼容性与效果仍需在目标部署中验证。
 
-[快速开始](#快速开始) · [技术架构](#技术架构) · [配置](#配置) · [文档](#文档) · [参与贡献](#参与贡献)
+[快速开始](#快速开始) · [技术架构](#技术架构) · [配置](#配置) · [文档](#文档) · [参与贡献](#参与贡献) · [支持与交流](#支持与交流)
 
 ## 功能特性
 
@@ -262,6 +262,26 @@ dsh plugin --profile desktop remove dsh-ime
 4. 提交 PR，说明问题、修改后的行为和验证结果。
 
 问题报告请提供 Node.js 与 DSH 版本、复现步骤和脱敏诊断。不要提交 API Key、`dashboard.url`、本地数据库、截图中的私人信息或未脱敏审计记录。
+
+## 支持与交流
+
+如果这个项目帮到了你，欢迎自愿请我喝杯咖啡。打赏完全自愿，不影响功能使用和问题反馈。
+
+<table>
+  <tr>
+    <th align="center">微信</th>
+    <th align="center">支付宝</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="./docs/sponsor/wechat.png" alt="微信" width="180" /></td>
+    <td align="center"><img src="./docs/sponsor/alipay.png" alt="支付宝" width="180" /></td>
+  </tr>
+</table>
+
+- QQ：410561938
+- 邮箱：410561938@qq.com
+- 使用问题请优先提交 [Issues](https://github.com/yan-istart/IMe/issues)
+- 更多说明见 [SUPPORT.md](./SUPPORT.md)
 
 ## 许可证
 
