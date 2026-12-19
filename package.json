@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Local-first Intelligent Memory & Execution plugin for DSH",
+  "license": "Unlicense",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

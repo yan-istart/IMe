@@ -6,7 +6,14 @@
     "component": {
       "type": "application",
       "name": "dsh-ime",
-      "version": "0.2.0"
+      "version": "0.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Unlicense"
+          }
+        }
+      ]
     }
   },
   "components": [

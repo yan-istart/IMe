@@ -6,6 +6,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D24.9.0-339933?logo=nodedotjs&logoColor=white)
 ![DSH](https://img.shields.io/badge/DSH-0.2.1--rc.5-blue)
 ![Status](https://img.shields.io/badge/status-experimental-orange)
+![License](https://img.shields.io/badge/license-Unlicense-blue)
 
 适合已经在用 DeepSeek Harness、希望任务可追溯、可恢复、可审计的人。它不是独立聊天软件，也不能替代 DSH 本身。当前是开发预览，从源码安装；真实桌面效果需要在你的环境里再验收。
 
@@ -301,4 +302,4 @@ dsh plugin --profile desktop remove dsh-ime
 
 ## 许可证
 
-项目尚未指定许可证，仓库当前未提供根目录 `LICENSE` 文件；使用和分发授权需由项目所有者明确。第三方依赖及参考来源的许可信息见 [依赖与来源记录](docs/dependencies.md)。
+本项目以 [Unlicense](LICENSE) 发布到公有领域。你可以复制、修改、发布、使用和再分发，包括商业用途，无需保留版权声明。第三方依赖仍遵循各自的许可证，见 [依赖与来源记录](docs/dependencies.md)。

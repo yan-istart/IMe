@@ -1,6 +1,6 @@
 # 依赖与来源记录
 
-本次仅使用 Node.js 内置模块作为运行时依赖（SQLite、文件系统、crypto）；下列 npm 包用于开发和测试。准确下载地址与 integrity 哈希见 package-lock.json。未复制 See Now / Evolution / Continual Harness 的源码。IMe 项目授权方式尚待项目所有者确定，开发包保持 private。
+本次仅使用 Node.js 内置模块作为运行时依赖（SQLite、文件系统、crypto）；下列 npm 包用于开发和测试。准确下载地址与 integrity 哈希见 package-lock.json。未复制 See Now / Evolution / Continual Harness 的源码。IMe 自身以 Unlicense 发布，见根目录 [LICENSE](../LICENSE)。开发包保持 private。
 
 上游接口参考：DeepSeek Harness，MIT，commit `8bd073392eef6f54e921a093b95076248eb08cbb`。仅独立实现结构接口及 manifest，不打包上游源码。
 
