@@ -1,17 +1,102 @@
 # IMe
 
-**Intelligent Memory & Execution · 面向 DeepSeek Harness 的本地优先记忆与执行插件**
+**面向 DeepSeek Harness 的本地记忆与执行插件。** 它让 DSH 任务可以记住做过的事、复用验证过的做法，并在授权和预算范围内执行桌面操作。
 
 ![Version](https://img.shields.io/badge/version-0.2.0-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D24.9.0-339933?logo=nodedotjs&logoColor=white)
 ![DSH](https://img.shields.io/badge/DSH-0.2.1--rc.5-blue)
 ![Status](https://img.shields.io/badge/status-experimental-orange)
 
-IMe 为 DeepSeek Harness（DSH）提供持久记忆、可复用技能、受控桌面执行和费用管理。它将任务中的观察、动作与结果保存为可追溯的经验，再通过检索和技能复用辅助后续任务。
+适合已经在用 DeepSeek Harness、希望任务可追溯、可恢复、可审计的人。它不是独立聊天软件，也不能替代 DSH 本身。当前是开发预览，从源码安装；真实桌面效果需要在你的环境里再验收。
 
-插件沿用 DSH 的 Agent Loop、模型服务、原生上下文压缩和现有 Computer Use Provider，数据默认保存在本机。当前处于开发预览阶段，支持从源码安装；生产环境的兼容性与效果仍需在目标部署中验证。
+DeepSeek Harness（简称 DSH）是 DeepSeek 的开源 Agent 运行环境，可以跑桌面端，也可以用命令启动本地网页。IMe 是装进这个环境里的插件。还没安装时，先到 [DeepSeek Harness 官网](https://www.deepseek.com/harness) 或 [下载页](https://www.deepseek.com/download/) 安装。本仓库验证过的版本是 **0.2.1-rc.5**，其他版本需要你自己再确认。
 
-[快速开始](#快速开始) · [技术架构](#技术架构) · [配置](#配置) · [文档](#文档) · [参与贡献](#参与贡献) · [支持与交流](#支持与交流)
+数据默认保存在本机 `~/.dsh/ime-v1`。云端模型推理仍会把必要上下文发给你配置的模型服务。
+
+[快速开始](#快速开始) · [它能做什么](#它能做什么) · [安装到 DSH](#安装到-dsh) · [配置](#配置) · [文档](#文档) · [支持与交流](#支持与交流)
+
+## 它能做什么
+
+| 你想解决的问题 | IMe 提供的能力 |
+| --- | --- |
+| 下次任务还记得上次的结论和限制 | 本地持久记忆，可按应用隔离、审核和检索 |
+| 成功步骤不要每次重来 | 从成功轨迹提炼技能，验证后才能复用 |
+| 长任务中断后接着做 | 任务状态、检查点和重启恢复 |
+| 桌面操作不能失控 | 应用白名单、动作目录、一次性审批和结果断言 |
+| 模型调用费用说不清 | 用量记录、预算预留和账单对账 |
+
+不需要先理解内部架构。先跑演示，确认控制台能打开，再装进 DSH。
+
+## 快速开始
+
+### 环境要求
+
+- Node.js **≥ 24.9.0**，以及 npm。先运行 `node -v`，版本不够时不要继续。
+- 安装到宿主时需要 DeepSeek Harness **0.2.1-rc.5**；其他版本尚未验证。
+- 只跑演示不需要 DSH，也不需要模型凭据。
+- 如需控制真实桌面，需要已安装并授权的 Computer Use Provider，以及对应的动作映射。
+
+### 获取源码并构建
+
+```sh
+git clone https://github.com/yan-istart/IMe.git
+cd IMe
+npm ci
+npm run build
+```
+
+### 先跑演示
+
+```sh
+npm run demo
+```
+
+成功时终端会打印一段 JSON，里面有任务状态。这只验证模拟任务能跑完，还不会打开界面。
+
+再启动模拟桌面的管理控制台：
+
+```sh
+npm run demo:dashboard
+```
+
+这个进程要保持运行。终端会打印类似下面的一行，把其中的路径记下来：
+
+```text
+Demo dashboard ready. Authentication link saved at /tmp/.../dashboard.url
+```
+
+另开一个终端，把上面的绝对路径传进去：
+
+```sh
+npm run dashboard -- /absolute/path/to/dashboard.url
+```
+
+浏览器应打开本机控制台。演示使用临时数据和模拟环境，不调用付费模型。回到第一个终端按 `Ctrl+C` 结束。能打开控制台，就说明本机构建成功。
+
+### 安装到 DSH
+
+构建完成后，把插件加到目标 Profile：
+
+```sh
+dsh plugin --profile desktop add /absolute/path/to/IMe
+```
+
+macOS 桌面版也可以用：
+
+```sh
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add /absolute/path/to/IMe
+```
+
+安装后重启 DeepSeek Harness。移动源码目录后需要重新建立插件链接。项目当前以源码分发，npm 包为 `private`。
+
+### 安装后去哪里看
+
+- **侧边栏 → IMe 状态**：查看任务、记忆、技能、审批和预算。
+- **设置 → IMe 设置**：配置应用白名单、任务预算、预算时区和模型报价。
+- **对话回复末尾**：查看该轮费用与 Token 用量。
+- 本地控制台：`npm run dashboard`，默认读取 `~/.dsh/ime-v1/dashboard.url`。控制台只监听 `127.0.0.1`。
+
+桌面执行默认关闭。`allowApps` 为空时不会操作真实应用；启用前需要授权应用并配置动作映射。详见[配置](#配置)。
 
 ## 功能特性
 
@@ -80,75 +165,6 @@ flowchart TB
 典型流程是「观察 → 检索记忆与技能 → 预算及权限检查 → 执行 → 断言与检查点 → 经验沉淀」。技能候选经过验证和发布后才能复用；同步导入的知识重新进入待审区。
 
 IMe 不注册第二个桌面 Provider。多个已安装驱动可配置映射，执行时使用宿主当前激活的槽位；桌面动作保持互斥。模型工具不能修改授权、提高预算、批准敏感动作或发布技能。
-
-## 快速开始
-
-### 环境要求
-
-- Node.js **≥ 24.9.0**，以及 npm。
-- DeepSeek Harness **0.2.1-rc.5**；其他版本尚未验证。
-- 如需控制真实桌面，需要已安装并授权的 Computer Use Provider，以及对应的动作映射。
-
-### 获取源码并构建
-
-```sh
-git clone https://github.com/yan-istart/IMe.git
-cd IMe
-npm ci
-npm run build
-```
-
-### 运行演示
-
-无需安装 DSH，也无需配置模型凭据，即可运行模拟任务：
-
-```sh
-npm run demo
-```
-
-启动使用模拟桌面的管理控制台：
-
-```sh
-npm run demo:dashboard
-```
-
-命令会输出访问凭据文件 `dashboard.url` 的位置。在另一个终端中打开该文件对应的控制台：
-
-```sh
-npm run dashboard -- /absolute/path/to/dashboard.url
-```
-
-演示使用临时数据目录和模拟环境，不调用付费模型。按 `Ctrl+C` 结束演示。
-
-### 安装到 DSH
-
-在源码目录完成构建后，将插件添加到目标 Profile：
-
-```sh
-dsh plugin --profile desktop add /absolute/path/to/IMe
-```
-
-请将路径替换为实际源码目录；使用其他 Profile 时替换 `desktop`。macOS 桌面版的内置 CLI 位于：
-
-```sh
-"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add /absolute/path/to/IMe
-```
-
-安装后重启 DeepSeek Harness，使客户端模块完成加载。桌面 Profile 由桌面应用启动。移动源码目录后，需要重新建立插件链接。项目当前以源码方式分发，npm 包设为 `private`。
-
-### 打开管理界面
-
-- **侧边栏 → IMe 状态**：查看任务、记忆、技能、审批和预算，暂停或重新允许执行。
-- **设置 → IMe 设置**：配置应用白名单、任务预算、预算时区和模型报价。
-- **对话回复末尾**：查看该轮次的费用与 Token 用量；未配置报价时不推算金额。
-
-插件运行后，也可以打开本地控制台：
-
-```sh
-npm run dashboard
-```
-
-默认从 `~/.dsh/ime-v1/dashboard.url` 读取访问链接。控制台仅监听 `127.0.0.1`，使用访问口令并校验 Origin/Host；凭据文件权限为 `0600`。
 
 ## 配置
 
